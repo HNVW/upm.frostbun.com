@@ -7,4 +7,16 @@ services:
       - .env
     ports:
       - 4873:4873
+    volumes:
+      - upm:/verdaccio/storage
+    networks:
+      - upm
     restart: unless-stopped
+
+volumes:
+  upm:
+    name: upm
+
+networks:
+  upm:
+    name: upm
